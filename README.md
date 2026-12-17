@@ -1,6 +1,6 @@
 # contract
 
-Shared interfaces for [OpenAPI Tools](https://github.com/php-openapi-tools) code generators. Defines the contracts that configuration value objects implement and that file generators, voters, and generated webhook handlers depend on.
+Shared interfaces for [OpenAPI Tools](https://github.com/php-openapi-tools) code generators. Defines the contracts that configuration value objects follow and that file generators, voters, and generated webhook handlers depend on.
 
 ![Continuous Integration](https://github.com/php-openapi-tools/contract/workflows/Continuous%20Integration/badge.svg)
 [![Latest Stable Version](https://poser.pugx.org/openapi-tools/contract/v/stable.png)](https://packagist.org/packages/openapi-tools/contract)
@@ -25,7 +25,7 @@ composer require openapi-tools/contract
 | `Package\Templates` | Template directory and optional variables |
 | `Package\QA` | QA tool configuration for phpcs, phpstan, and psalm |
 | `Package\QA\Tool` | Enable flag and optional config file path for a QA tool |
-| `Package\State` | Per-package state, including additional files to preserve |
+| `Package\State` | Per-package state, including extra files to preserve |
 | `FileGenerator` | Generates `File` instances from a package and namespaced representation |
 | `SectionGenerator` | Maps paths and webhooks to configuration section identifiers |
 | `ContentType` | Declares supported content types and parses request/response expressions |
@@ -59,7 +59,7 @@ The interface exposes `metadata`, `vendor`, `name`, `repository`, `branch`, `tar
 
 ### File generators
 
-Implement `FileGenerator` to emit PHP source files from a namespaced representation. Generators such as `OpenAPITools\Generator\Schema\Schema` and `OpenAPITools\Generator\PSR15\WebHook\WebHookMiddleware` follow this contract:
+Write a `FileGenerator` to emit PHP source files from a namespaced representation. Generators such as `OpenAPITools\Generator\Schema\Schema` and `OpenAPITools\Generator\PSR15\WebHook\WebHookMiddleware` follow this contract:
 
 ```php
 use OpenAPITools\Contract\FileGenerator;
@@ -88,7 +88,7 @@ Attach generators to a package configuration and run them through `OpenAPITools\
 
 ### Webhook handlers
 
-Generated webhook event classes implement `WebHookHandlerInterface`. Each handler receives a hydrated payload object and returns a PSR-7 response:
+Every generated webhook event class is a `WebHookHandlerInterface`. Each handler receives a hydrated payload object and returns a PSR-7 response:
 
 ```php
 use OpenAPITools\Contract\WebHookHandlerInterface;
@@ -149,7 +149,7 @@ new Voter(
 
 ### Section generators
 
-Implement `SectionGenerator` to split a spec into named configuration sections. Return a section identifier for a path or webhook, or `false` when the item should be skipped:
+Write a `SectionGenerator` to split a spec into named configuration sections. Return a section identifier for a path or webhook, or `false` to skip the item:
 
 ```php
 use OpenAPITools\Contract\SectionGenerator;
@@ -174,7 +174,7 @@ final class ApiSectionGenerator implements SectionGenerator
 
 ### Content types
 
-Implement `ContentType` when a generator needs custom parsing for non-JSON request or response bodies. Declare supported MIME types and transform AST expressions during code generation:
+Write a `ContentType` when a generator needs custom parsing for non-JSON request or response bodies. Declare the supported media types and transform AST expressions during code generation:
 
 ```php
 use OpenAPITools\Contract\ContentType;
@@ -198,14 +198,16 @@ final class JsonContentType implements ContentType
 
 ## Contributing
 
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
+Please see the [contributing guide](CONTRIBUTING.md) for details.
 
 ## License
 
 The MIT License (MIT)
 
-Copyright (c) 2026 Cees-Jan Kiewiet
+Copyright © 2026 Cees-Jan Kiewiet
 
+<!-- vale proselint.CurlyQuotes = NO -->
+<!-- vale write-good = NO -->
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -216,6 +218,7 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
+<!-- vale neighbor.AllCapsProse = NO -->
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -223,3 +226,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<!-- vale neighbor.AllCapsProse = yes -->
+<!-- vale write-good = yes -->
+<!-- vale proselint.CurlyQuotes = yes -->
